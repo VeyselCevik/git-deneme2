@@ -1,0 +1,54 @@
+﻿@using EntitiyLayer.Concrete
+@model List<Content>
+@{
+    ViewBag.Title = "GetAllContent";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<!DOCTYPE html>
+<html>
+<body class="hold-transition sidebar-mini">
+    <div class="wrapper">
+        <section class="content">
+            <div class="container-fluid">
+                <br />
+                @using (Html.BeginForm("GetAllContent", "Content", FormMethod.Post))
+                {
+                    <div class="input-group mb-3" style="width:350px;">
+                        @Html.TextBox("p", null, new { @class = "form-control", placeholder = "Aranacak kelimeyi girin..."})
+                        <div class="input-group-append">
+                            <button class="btn btn-primary" type="submit">Ara</button>
+                            <a href="/Content/GetAllContent">
+                                <button type="button" class="btn btn-default btn-sm" style="height:38px; width:45px;">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                }
+
+
+                <div class="timeline">
+                    @foreach (var item in Model)
+                    {
+                        <div class="time-label">
+                            <span class="bg-success">@(((DateTime)item.ContentDate).ToString("dd-MM-yyyy"))-@item.Heading.HeadingName</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-comment bg-yellow"></i>
+                            <div class="timeline-item">
+                                <h3 class="timeline-header">
+                                    <a href="ContentWriterId/@item.WriterID">@item.Writer.WriterName @item.Writer.WriterSurName</a>
+                                </h3>
+                                <div class="timeline-body">
+                                    @item.ContentValue
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+            </div>
+        </section>
+    </div>
+</body>
+</html>

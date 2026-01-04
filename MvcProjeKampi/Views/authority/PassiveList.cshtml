@@ -1,0 +1,63 @@
+﻿@using EntitiyLayer.Concrete
+@model  List<Admin>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@{ string color2;}
+@{ string statustext;}
+
+<br />
+
+<table class="table table-bordered">
+    <tr>
+        <th>#</th>
+        <th>Kullanıcı Maili</th>
+        <th>Yetki</th>
+        <th>Status</th>
+        <th>Aktif Yap</th>
+
+    </tr>
+
+
+    @foreach (var item in Model)
+    {
+
+        <tr>
+            <td>@item.AdminID</td>
+            <td>@item.AdminUserName</td>
+            <td>@item.AdminRole</td>
+
+            @switch (item.AdminStatus)
+            {
+                case true:
+                    color2 = "badge badge-success";
+                    statustext = "Aktif";
+                    break;
+
+                case false:
+                    color2 = "badge badge-danger";
+                    statustext = "Pasif";
+                    break;
+
+                default:
+                    color2 = "badge badge-secondary";
+                    statustext = "Bilinmiyor";
+                    break;
+
+            }
+
+
+
+            <td> <span class="@color2" style="font-size:15px;">@statustext</span></td>
+
+
+
+            <td><a href="/authority/Active/@item.AdminID" class="btn btn-danger">Aktif Yap</a></td>
+            
+        </tr>
+
+    }
+</table>
+<a href="/authority/Index" class="btn btn-danger">Ana Sayfa</a>
+

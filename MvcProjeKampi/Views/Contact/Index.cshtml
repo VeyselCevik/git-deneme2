@@ -1,0 +1,113 @@
+﻿@using EntitiyLayer.Concrete
+@model List<Contact>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html>
+
+<body class="hold-transition sidebar-mini">
+
+    <!-- Content Wrapper. Contains page content -->
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Mesaj Sayfası</h1>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            @Html.Action("partialresult", "Contact")
+            <!-- /.col -->
+            <div class="col-md-9">
+                <div class="card card-primary card-outline">
+                    <div class="card-header">
+                        <h3 class="card-title">Gelen Mesajlar </h3>
+                        <div class="card-tools">
+                            @*@using (Html.BeginForm("Index", "Contact", FormMethod.Post))
+                            {
+                                <div class="input-group input-group-sm">
+                                    @Html.TextBox("p", null, new { @class = "form-control", placeholder = "Aranacak kelimeyi girin..." })
+                                    <div class="input-group-append">
+                                        <div class="btn btn-primary">
+                                            <button class="btn btn-primary" type="submit">Ara</button>
+                                        </div>
+                                        <a href="/Contact/Index/" class="btn btn-default btn-sm"> <i class="fas fa-sync-alt"></i></a>
+                                    </div>
+                                </div>
+                            }*@
+                        </div>
+                        <!-- /.card-tools -->
+                    </div>
+                    <!-- /.card-header -->
+                    <div class="card-body p-0">
+                        <div class="mailbox-controls">
+
+                            <!-- /.btn-group -->
+                            <a href="/Contact/Index/" class="btn btn-default btn-sm"> <i class="fas fa-sync-alt"></i></a>
+                            <!-- /.float-right -->
+                        </div>
+                        <div class="table-responsive mailbox-messages">
+                            <table class="table table-hover table-striped">
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="btn-group">
+                                                    <a href="/Contact/delete/@item.ContacID" class="btn btn-default btn-sm">
+                                                        <i class="far fa-trash-alt"></i>
+                                                    </a>
+
+                                                </div>
+                                            </td>
+                                            <td class="mailbox-star"><a href="#"><i class="fas fa-star text-blue"></i></a></td>
+                                            <td class="mailbox-name"><a href="/Contact/GetContactDetalis/@item.ContacID">@item.UserName</a></td>
+                                            <td class="mailbox-subject">
+                                                <b>@item.Subject</b> -
+                                                @(
+                                                item.Message.Length > 20
+                                                ? item.Message.Substring(0, 20) + "..."
+                                                : item.Message
+                                                )
+
+                                            <td class="mailbox-attachment"></td>
+                                            <td class="mailbox-date">
+                                                @(((DateTime)item.ConteactDate).ToString("dd-MM-yyyy"))
+                                                <a href="/Contact/drafts/@item.ContacID" class="btn btn-default btn-sm" style="margin-right: 30px; float: right;">
+                                                    <i class="far fa-file-alt"></i>
+                                                </a>
+                                            </td>
+
+
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                            <!-- /.table -->
+                        </div>
+                        <!-- /.mail-box-messages -->
+                    </div>
+                    <!-- /.card-body -->
+                    <div class="card-footer p-0">
+                        <div class="mailbox-controls">
+                            <br />
+                        </div>
+                    </div>
+                </div>
+                <!-- /.card -->
+            </div>
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </section>
+
+</body>
+</html>

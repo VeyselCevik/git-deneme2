@@ -1,0 +1,169 @@
+﻿@using EntitiyLayer.Concrete
+@model  List<Heading>
+@{
+    ViewBag.Title = "delheading";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@{ string color = ""; }
+@{ string color2;}
+@{ string statustext;}
+
+<!DOCTYPE html>
+<html>
+
+<body class="hold-transition sidebar-mini">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+
+
+        <div class="container-fluid">
+            @using (Html.BeginForm("Index", "Heading", FormMethod.Get))
+            {
+                <div class="input-group mb-1" style="width:327px;">
+                    @Html.TextBox("p", null, new { @class = "form-control", placeholder = "Aranacak kelimeyi girin..." })
+                    <div class="input-group-append">
+                        <button class="btn btn-primary" type="submit">Ara</button>
+                        <a href="/Heading/delHeading/" class="btn btn-default btn-sm" style="height: 38px; width: 45px; display: inline-flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-sync-alt"></i>
+                        </a>
+                    </div>
+                   
+                </div>
+
+            }
+
+        </div><!-- /.container-fluid -->
+    </section>
+    <!-- Main content -->
+    <section class="content">
+        <!-- Default box -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Başlık İşlemleri</h3>
+
+
+                <div class="card-tools">
+
+                    <button type="button" class="btn btn-tool" data-card-widget="collapse" data-toggle="tooltip" title="Collapse">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn btn-tool" data-card-widget="remove" data-toggle="tooltip" title="Remove">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped projects">
+                    <thead>
+                        <tr>
+                            <th style="width: 1%">#</th>
+                            <th style="width: 20%">Başlık Adı</th>
+                            <th style="width: 19%">Oluşturan Yazar</th>
+                            <th style="width: 6%">Durum</th>
+                            <th style="width: 8%" class="text-center">Kategori</th>
+                            <th style="width: 20%"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            // Dinamik renk ataması
+                            switch (item.Category.CategoryName)
+                            {
+                                case "Tiyatro":
+                                    color = "badge badge-success";
+                                    break;
+
+                                case "Spor":
+                                    color = "badge badge-danger";
+                                    break;
+
+                                case "Yazılım ":
+                                    color = "badge badge-info";
+                                    break;
+
+                                case "Seyahat":
+                                    color = "badge badge-warning";
+                                    break;
+
+                                case "Eğitim":
+                                    color = "badge badge-secondary";
+                                    break;
+
+                                case "Film":
+                                    color = "badge badge-primary";
+                                    break;
+
+                                default:
+                                    color = "badge badge-secondary";
+                                    break;
+                            }
+                            switch (item.HeadingStatus)
+                            {
+                                case true:
+                                    color2 = "badge badge-success";
+                                    statustext = "Aktif";
+                                    break;
+
+                                case false:
+                                    color2 = "badge badge-danger";
+                                    statustext = "Pasif";
+                                    break;
+
+                                default:
+                                    color2 = "badge badge-secondary";
+                                    statustext = "Bilinmiyor";
+                                    break;
+
+                            }
+
+
+                            <tr>
+                                <td style="font-size:17px;">@item.HeadingID </td>
+                                <td>
+                                    <a style="font-size:17px; ">@item.HeadingName</a>
+                                    <br />
+                                    <small>@(((DateTime)item.HeadingDate).ToString("dd-MM-yyyy"))</small>
+                                </td>
+                                <td>
+                                    <ul class="list-inline">
+                                        <li class="list-inline-item">
+                                            <img alt="Avatar" class="table-avatar" src="@item.Writer.WriterImage">
+                                        </li>
+
+                                        <li class="list-inline-item">
+                                            <h2 class="lead"><b>@item.Writer.WriterName @item.Writer.WriterSurName</b></h2>
+                                        </li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <span class="@color2" style="font-size:15px;">@statustext</span>
+                                </td>
+
+                                <td class="project-state">
+                                    <span class="@color" style="font-size:15px;">@item.Category.CategoryName</span>
+                                </td>
+
+                                <td class="project-actions text-right">
+                                    <a class="btn btn-primary btn-sm" href="/Heading/aktifheading/@item.HeadingID">
+                                        <i class="fas fa-folder"></i> Aktifleştir
+                                    
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+
+            </div>
+            <br />
+            
+            <!-- /.card-body -->
+        </div>
+        <!-- /.card -->
+    </section>
+</body>
+</html>
+

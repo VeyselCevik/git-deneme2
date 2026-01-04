@@ -1,0 +1,8 @@
+﻿using EntitiyLayer.Concrete;
+
+namespace DataAccessLayer.Abstract
+{
+    public interface IHeadingDal:IRepository<Heading>
+    {
+    }
+}

@@ -1,0 +1,218 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{F9D98B34-8264-4596-96A7-FD20D306716F}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DataAccessLayer</RootNamespace>
+    <AssemblyName>DataAccessLayer</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Abstract\IAboutDal.cs" />
+    <Compile Include="Abstract\IAdmindal.cs" />
+    <Compile Include="Abstract\IAdminYetkiDal.cs" />
+    <Compile Include="Abstract\IContactDal.cs" />
+    <Compile Include="Abstract\IMessageDal.cs" />
+    <Compile Include="Abstract\ıContentDal.cs" />
+    <Compile Include="Abstract\IHeadingDal.cs" />
+    <Compile Include="Abstract\ICategoryDal.cs" />
+    <Compile Include="Abstract\IRepository.cs" />
+    <Compile Include="Abstract\IWriterDal.cs" />
+    <Compile Include="Concrete\Context.cs" />
+    <Compile Include="Concrete\Repositories\GenericRepository.cs" />
+    <Compile Include="EntitiyFramvork\EfAboutDal.cs" />
+    <Compile Include="EntitiyFramvork\EfAdminYetkiDal.cs" />
+    <Compile Include="EntitiyFramvork\EfCategoryDal.cs" />
+    <Compile Include="EntitiyFramvork\EfContactDal.cs" />
+    <Compile Include="EntitiyFramvork\EfContentDal.cs" />
+    <Compile Include="EntitiyFramvork\EfHeadingDal.cs" />
+    <Compile Include="EntitiyFramvork\EfMessageDal.cs" />
+    <Compile Include="EntitiyFramvork\EfWriterDal.cs" />
+    <Compile Include="EntitiyFramvork\EFAdminDal.cs" />
+    <Compile Include="Migrations\202411111158225_mig_writer_edit.cs" />
+    <Compile Include="Migrations\202411111158225_mig_writer_edit.designer.cs">
+      <DependentUpon>202411111158225_mig_writer_edit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202411130952514_mig_wrtiertitle_add.cs" />
+    <Compile Include="Migrations\202411130952514_mig_wrtiertitle_add.designer.cs">
+      <DependentUpon>202411130952514_mig_wrtiertitle_add.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202411181304553_mg_writerimg_update.cs" />
+    <Compile Include="Migrations\202411181304553_mg_writerimg_update.designer.cs">
+      <DependentUpon>202411181304553_mg_writerimg_update.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202411181335485_mg_writerimg_update2.cs" />
+    <Compile Include="Migrations\202411181335485_mg_writerimg_update2.designer.cs">
+      <DependentUpon>202411181335485_mg_writerimg_update2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202411191836319_mg_writer_addstatus.cs" />
+    <Compile Include="Migrations\202411191836319_mg_writer_addstatus.designer.cs">
+      <DependentUpon>202411191836319_mg_writer_addstatus.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202411202005479_mg_contentstatusAdd.cs" />
+    <Compile Include="Migrations\202411202005479_mg_contentstatusAdd.designer.cs">
+      <DependentUpon>202411202005479_mg_contentstatusAdd.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202411202011331_mg_headingstatusAdd.cs" />
+    <Compile Include="Migrations\202411202011331_mg_headingstatusAdd.designer.cs">
+      <DependentUpon>202411202011331_mg_headingstatusAdd.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202411261206237_mg_add_mesage_class.cs" />
+    <Compile Include="Migrations\202411261206237_mg_add_mesage_class.designer.cs">
+      <DependentUpon>202411261206237_mg_add_mesage_class.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202411261833317_mg_message_update.cs" />
+    <Compile Include="Migrations\202411261833317_mg_message_update.designer.cs">
+      <DependentUpon>202411261833317_mg_message_update.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202411271211037_mg_add_contact_date.cs" />
+    <Compile Include="Migrations\202411271211037_mg_add_contact_date.designer.cs">
+      <DependentUpon>202411271211037_mg_add_contact_date.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202411300934176_mg_admin-tablo.cs" />
+    <Compile Include="Migrations\202411300934176_mg_admin-tablo.designer.cs">
+      <DependentUpon>202411300934176_mg_admin-tablo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202412210710289_message_status.cs" />
+    <Compile Include="Migrations\202412210710289_message_status.designer.cs">
+      <DependentUpon>202412210710289_message_status.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202412281933518_admistatus_add_m.cs" />
+    <Compile Include="Migrations\202412281933518_admistatus_add_m.designer.cs">
+      <DependentUpon>202412281933518_admistatus_add_m.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202501031859330_add_contactstatus.cs" />
+    <Compile Include="Migrations\202501031859330_add_contactstatus.designer.cs">
+      <DependentUpon>202501031859330_add_contactstatus.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202501041121546_den.cs" />
+    <Compile Include="Migrations\202501041121546_den.designer.cs">
+      <DependentUpon>202501041121546_den.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202501060817458_mg_ıssender_message.cs" />
+    <Compile Include="Migrations\202501060817458_mg_ıssender_message.designer.cs">
+      <DependentUpon>202501060817458_mg_ıssender_message.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202501060935552_mg_msj.cs" />
+    <Compile Include="Migrations\202501060935552_mg_msj.designer.cs">
+      <DependentUpon>202501060935552_mg_msj.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EntitiyLayer\EntitiyLayer.csproj">
+      <Project>{bb9c87cb-090f-4972-8419-4cb3616ec7ea}</Project>
+      <Name>EntitiyLayer</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\202411111158225_mig_writer_edit.resx">
+      <DependentUpon>202411111158225_mig_writer_edit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202411130952514_mig_wrtiertitle_add.resx">
+      <DependentUpon>202411130952514_mig_wrtiertitle_add.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202411181304553_mg_writerimg_update.resx">
+      <DependentUpon>202411181304553_mg_writerimg_update.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202411181335485_mg_writerimg_update2.resx">
+      <DependentUpon>202411181335485_mg_writerimg_update2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202411191836319_mg_writer_addstatus.resx">
+      <DependentUpon>202411191836319_mg_writer_addstatus.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202411202005479_mg_contentstatusAdd.resx">
+      <DependentUpon>202411202005479_mg_contentstatusAdd.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202411202011331_mg_headingstatusAdd.resx">
+      <DependentUpon>202411202011331_mg_headingstatusAdd.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202411261206237_mg_add_mesage_class.resx">
+      <DependentUpon>202411261206237_mg_add_mesage_class.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202411261833317_mg_message_update.resx">
+      <DependentUpon>202411261833317_mg_message_update.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202411271211037_mg_add_contact_date.resx">
+      <DependentUpon>202411271211037_mg_add_contact_date.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202411300934176_mg_admin-tablo.resx">
+      <DependentUpon>202411300934176_mg_admin-tablo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202412210710289_message_status.resx">
+      <DependentUpon>202412210710289_message_status.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202412281933518_admistatus_add_m.resx">
+      <DependentUpon>202412281933518_admistatus_add_m.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501031859330_add_contactstatus.resx">
+      <DependentUpon>202501031859330_add_contactstatus.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501041121546_den.resx">
+      <DependentUpon>202501041121546_den.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501060817458_mg_ıssender_message.resx">
+      <DependentUpon>202501060817458_mg_ıssender_message.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501060935552_mg_msj.resx">
+      <DependentUpon>202501060935552_mg_msj.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+</Project>

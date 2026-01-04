@@ -1,0 +1,30 @@
+﻿@model EntitiyLayer.Concrete.Admin
+@{
+    ViewBag.Title = "AddUpdate";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<br />
+<h2>Kategori Güncelleme Sayfası</h2>
+@using (Html.BeginForm("AddUpdate", "authority", FormMethod.Post))
+{
+    <div class="form-group">
+        @Html.HiddenFor(x => x.AdminID, new { @class = "form-control" })
+
+        @Html.Label("Admin Kullanıcı Adı")
+        @Html.TextBoxFor(x => x.AdminUserName, new { @class = "form-control" })
+        <br />
+
+        @Html.Label("Şifre")
+        @Html.TextAreaFor(x => x.AdminPasword, new { @class = "form-control" })
+        <br />
+
+        @Html.Label("Rol")
+        @Html.TextAreaFor(x => x.AdminRole, new { @class = "form-control" })
+        <br />
+
+        <button class="btn btn-success">Güncelle</button>
+    </div>
+}
+
+

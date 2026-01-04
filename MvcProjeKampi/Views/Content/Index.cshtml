@@ -1,0 +1,52 @@
+﻿@using EntitiyLayer.Concrete
+@model List<Content>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html>
+<body class="hold-transition sidebar-mini">
+    <div class="wrapper">
+        <section class="content">
+            <div class="container-fluid">
+                @using (Html.BeginForm("GetAllContent", "Content", FormMethod.Post))
+                {
+                    <div class="form-group">
+                        <label for="searchInput">Aranacak Kelimeyi Girin:</label>
+                        <div class="input-group">
+                            @Html.TextBox("p", null, new { @class = "form-control", @placeholder = "Arama yap..." })
+                            <div class="input-group-append">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> Ara
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+                <div class="timeline">
+                    @foreach (var item in Model)
+                    {
+                        <div class="time-label">
+                            <span class="bg-success">@(((DateTime)item.ContentDate).ToString("dd-MM-yyyy"))</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-comment bg-yellow"></i>
+                            <div class="timeline-item">
+                                <h3 class="timeline-header">
+                                    <a href="#">@item.Writer.WriterName @item.Writer.WriterSurName</a>
+                                </h3>
+                                <div class="timeline-body">
+                                    @item.ContentValue
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

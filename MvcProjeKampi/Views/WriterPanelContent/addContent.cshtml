@@ -1,0 +1,20 @@
+﻿@model  EntitiyLayer.Concrete.Content
+@{
+    ViewBag.Title = "addContent";
+    Layout = "~/Views/Shared/WriterLayout.cshtml";
+}
+
+<h2>İçerik Girişi</h2>
+<br />
+@using (Html.BeginForm("addContent", "WriterPanelContent", FormMethod.Post))
+{
+    <div class="form-group">
+        <input type="hidden" name="HeadingID" value="@ViewBag.d"/> 
+        @Html.Label("İçeriğinizi Yazın")
+        @Html.TextAreaFor(x => x.ContentValue,7,30, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.ContentValue)
+        <br />
+        <button class="btn btn-info">Kaydet</button>
+    </div>
+}
+

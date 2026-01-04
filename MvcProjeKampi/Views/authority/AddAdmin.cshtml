@@ -1,0 +1,33 @@
+﻿
+@model  EntitiyLayer.Concrete.Admin
+@{
+    ViewBag.Title = "AddAdmin";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h3>Yeni Admin Ekleme</h3>
+<br />
+
+@using (Html.BeginForm("AddAdmin", "authority", FormMethod.Post))
+//addcategoryadd vievin ismini yani categorycontroldeki çalıştığımız vievin ismini yazar
+// formmethot post da forma ekleme işlemi yapacağımız anlamına gelir
+{
+
+    <div class="form-group">
+        @Html.Label("Admin Kullanıcı Adı")
+        @Html.TextBoxFor(x => x.AdminUserName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.AdminUserName)
+        <br />
+        @Html.Label("Şifre Belirleyiniz")
+        @Html.TextAreaFor(x => x.AdminPasword, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.AdminPasword)
+        <br />
+        @Html.Label("Rolü Seçiniz")
+        @Html.DropDownListFor(x => x.AdminRole, (SelectList)ViewBag.RoleList, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.AdminRole)
+
+        <br />
+        <button class="btn btn-info">Kaydet</button>
+    </div>
+}
+

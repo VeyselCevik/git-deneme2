@@ -1,0 +1,28 @@
+﻿@*burası admin category contorllerdaki [httppost] altındakine bağlı*@ 
+
+@model  EntitiyLayer.Concrete.Category
+@{
+    ViewBag.Title = "AddCategory";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<h3>Yeni Kategori Ekleme</h3>
+<br />
+
+@using (Html.BeginForm("AddCategory", "AdminCategory", FormMethod.Post))
+//addcategoryadd vievin ismini yani categorycontroldeki çalıştığımız vievin ismini yazar
+// formmethot post da forma ekleme işlemi yapacağımız anlamına gelir
+{
+
+    <div class="form-group">
+        @Html.Label("Kategori Adı")
+        @Html.TextBoxFor(x => x.CategoryName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.CategoryName)
+        <br /> <br />
+        @Html.Label("Açıklamayı Yazınız")
+        @Html.TextAreaFor(x => x.CategoryDescription, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.CategoryDescription)
+        <br /> <br />
+        <button class="btn btn-info">Kaydet</button>
+    </div>
+}
+
